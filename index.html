@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>971Labs community</title>
+<meta name="description" content="A UAE community for vibe coders, AI enthusiasts and designers who build, review and break apps.">
+<meta name="claude:search" content="Editorial black-and-white landing page for 971Labs, a UAE community for people who build, review and talk about apps. Features a huge condensed headline over a cut-out portrait, a session list, founders and an application draft form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: monochrome magazine. Giant name, cut-out portrait, then quiet ruled sections */
+:root{color-scheme:light;--white:#fff;--black:#000;--grey:#6b6b6b;--line:#ddd;--display:Anton,Impact,sans-serif;--body:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font:400 18px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(18px,3vw,28px);padding-right:clamp(18px,3vw,28px)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1;text-wrap:balance}
+.bar{display:block;background:var(--black);color:var(--white);text-align:center;padding:15px 16px;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.logo{font:400 34px/.9 var(--display);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;font:600 14px var(--body);text-transform:uppercase}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav ul a:hover{text-decoration:underline}
+.pill{display:inline-block;background:var(--black);color:var(--white);border:1px solid var(--black);border-radius:999px;padding:13px 22px;font:600 16px var(--body);text-decoration:none;cursor:pointer}
+.pill:hover{background:var(--white);color:var(--black)}
+
+.hero{text-align:center;padding-top:56px;position:relative}
+.kicker{font-size:clamp(14px,1.9vw,23px);text-transform:uppercase;letter-spacing:.14em}
+.hero h1{font-size:min(29vw,360px);line-height:1.02;white-space:nowrap}
+.stage{position:relative;margin-top:calc(-1 * min(6vw,64px))}
+.stage img{display:block;width:min(100%,880px);height:auto;margin:0 auto}
+.intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-top:28px}
+.intro p{max-width:46ch;font-size:22px}
+.rule{border-top:1px solid var(--black)}
+
+section.pad{padding-top:110px}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.feature h2{font-size:clamp(64px,10vw,140px)}
+.feature p{margin-bottom:20px}
+.label{color:var(--grey);font-weight:600;font-size:15px;margin-bottom:14px}
+.big{font-size:clamp(48px,7vw,96px);margin-bottom:32px}
+.list{list-style:none;border-top:1px solid var(--black)}
+.list li{display:grid;grid-template-columns:190px 1fr 1.1fr;gap:28px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list h3{font-size:clamp(30px,3.6vw,48px)}
+.list span{color:var(--grey);font-size:15px}
+
+.quote{background:var(--black);color:var(--white);text-align:center;margin-top:110px;padding:96px 0}
+.quote blockquote{font:400 clamp(40px,7vw,94px)/1.08 var(--display);text-transform:uppercase;text-wrap:balance}
+.quote p{margin:24px 0 28px;color:#aaa}
+.dots{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:1px solid var(--white);background:none;color:var(--white);font:600 15px var(--body);cursor:pointer}
+.dots button[aria-pressed="true"]{background:var(--white);color:var(--black)}
+.quote :focus-visible{outline-color:var(--white)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.duo article{border-top:1px solid var(--black);padding-top:20px}
+.duo h3{font-size:clamp(38px,5vw,68px)}
+.duo p{margin:10px 0 6px}
+.duo a{display:inline-flex;align-items:center;min-height:44px}
+.face{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;filter:grayscale(1);margin-bottom:20px}
+
+.apply{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:120px;padding-bottom:96px}
+form,#result{display:grid;gap:22px}
+#result{display:none}
+label{display:grid;gap:2px;font-weight:600;font-size:14px}
+input,select,textarea{font:400 18px var(--body);width:100%;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--black);border-radius:0;background:var(--white);color:var(--black)}
+form .pill,#result .pill{justify-self:start}
+footer{position:relative;z-index:2;background:var(--white);border-top:1px solid var(--black);padding-top:28px;padding-bottom:36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+
+@media(max-width:900px){
+  nav{flex-wrap:wrap;row-gap:8px}
+  nav ul{order:3;width:100%;justify-content:space-between;gap:12px;border-top:1px solid var(--line);font-size:13px}
+  .feature,.duo,.apply{grid-template-columns:1fr}
+  .list li{grid-template-columns:1fr;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Parallax: the hero pins while the next layer slides over it */
+.hero{position:sticky;top:var(--pin,0px);z-index:0}
+.hero h1{position:relative;z-index:0;transform:translate3d(0,var(--drop,0px),0);will-change:transform}
+.stage{z-index:1}
+.stage img{transform:translate3d(0,var(--lift,0px),0);will-change:transform}
+.curtain,.after{position:relative;z-index:2;background:var(--white);box-shadow:0 -24px 48px rgba(0,0,0,.1)}
+.quote{position:sticky;top:var(--pin-quote,0px);z-index:0}
+.quote .wrap{transform:translate3d(0,var(--drift,0px),0)}
+.after .pad:first-child{padding-top:90px}
+@media(prefers-reduced-motion:reduce){.hero,.quote{position:relative;top:0}.hero h1,.stage img,.quote .wrap{transform:none}.curtain,.after{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="bar" href="#first">Next: the first teardown, planned for January 2027</a>
+<nav class="wrap">
+  <a class="logo" href="#top">971<br>LABS</a>
+  <ul><li><a href="#sessions">Sessions</a></li><li><a href="#rules">House rules</a></li><li><a href="#founders">Founders</a></li></ul>
+  <a class="pill" href="#apply">Apply</a>
+</nav>
+
+<main id="top">
+<header class="hero wrap">
+  <p class="kicker">Honest reviews of the things people build</p>
+  <h1>971LABS</h1>
+  <div class="stage">
+    <img src="founders.png" width="1946" height="1384" alt="Black-and-white portraits of Salman Shah and Farhan Razak, co-founders of 971Labs">
+  </div>
+</header>
+<div class="curtain">
+<div class="rule"></div>
+<div class="wrap intro">
+  <p>A UAE community for vibe coders, AI enthusiasts and designers who like to break things.</p>
+  <a class="pill" href="#apply">Apply for season zero</a>
+</div>
+
+<section class="pad wrap feature" id="first">
+  <div>
+    <p class="label">Season zero, session one</p>
+    <h2>The first teardown</h2>
+  </div>
+  <div>
+    <p>One product we all use in the UAE, on the big screen. We walk through it together, mark what breaks and write it up for the maker.</p>
+    <a class="pill" href="#apply">Ask for a seat</a>
+  </div>
+</section>
+
+<section class="pad wrap" id="sessions">
+  <h2 class="big">The sessions</h2>
+  <ul class="list">
+    <li><span>Monthly</span><h3>Teardown night</h3><p>A real app or product, reviewed live.</p></li>
+    <li><span>Monthly</span><h3>Break room</h3><p>Members bring builds. Everyone tries to break them.</p></li>
+    <li><span>Every other week</span><h3>Karak table</h3><p>Ten people, one topic: tech culture, taste, what AI is doing to our work.</p></li>
+    <li><span>Recorded</span><h3>Lab notes</h3><p>Conversations with regional builders about what shipped and what failed.</p></li>
+    <li><span>Ramadan 2027</span><h3>Suhoor build club</h3><p>Late night, quiet room, one small project each.</p></li>
+  </ul>
+</section>
+
+<div class="quote" id="rules">
+  <div class="wrap">
+    <blockquote id="q" aria-live="polite">Show the thing, not the deck.</blockquote>
+    <p>971Labs house rules</p>
+    <div class="dots" role="group" aria-label="Choose a house rule">
+      <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button>
+    </div>
+  </div>
+</div>
+
+<div class="after">
+<section class="pad wrap" id="founders">
+  <h2 class="big">Started by two designers</h2>
+  <div class="duo">
+    <article><h3>Salman Shah</h3><p>UX lead, based in Dubai.</p><a href="https://www.linkedin.com/in/designavenger/" target="_blank" rel="noopener">Salman on LinkedIn</a></article>
+    <article><h3>Farhan Razak</h3><p>16 years building products, based in Dubai.</p><a href="https://www.linkedin.com/in/farhanrazak/" target="_blank" rel="noopener">Farhan on LinkedIn</a></article>
+  </div>
+</section>
+
+<div class="wrap apply" id="apply">
+  <div><h2 class="big">Come break something</h2><p>Season zero is small on purpose. "Nothing built yet" is a fine answer.</p></div>
+  <div>
+    <form id="form">
+      <label for="name">Name<input id="name" required autocomplete="name"></label>
+      <label for="email">Email<input id="email" type="email" required autocomplete="email"></label>
+      <label for="role">You are<select id="role"><option>Vibe coder</option><option>Designer</option><option>Founder</option><option>Curious</option></select></label>
+      <label for="build">What are you building, or want to?<textarea id="build" rows="2"></textarea></label>
+      <button class="pill" type="submit">Prepare application</button>
+    </form>
+    <div id="result" role="status">
+      <p id="status"></p>
+      <textarea id="out" rows="6" readonly aria-label="Your application"></textarea>
+      <button class="pill" type="button" id="copy">Copy application</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</main>
+<footer class="wrap"><span>971Labs</span><span>Made in the UAE</span></footer>
+
+<script>
+// Paste a form endpoint here (Formspree, Tally webhook, Google Apps Script) to start collecting.
+const FORM_ENDPOINT = "";
+const $ = id => document.getElementById(id);
+const rules = ["Show the thing, not the deck.","Critique the work, never the person.","Say what failed. That's the useful part.","No cold pitching at the table."];
+const dots = document.querySelectorAll(".dots button");
+dots.forEach((b, i) => b.addEventListener("click", () => {
+  dots.forEach(o => o.setAttribute("aria-pressed", o === b));
+  $("q").textContent = rules[i];
+}));
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = {name:$("name").value, email:$("email").value, role:$("role").value, building:$("build").value};
+  let sent = false;
+  if (FORM_ENDPOINT) {
+    try { sent = (await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify(data)})).ok; } catch {}
+  }
+  $("form").style.display = "none";
+  $("result").style.display = "grid";
+  if (sent) {
+    $("status").textContent = "Application sent. We'll email you about season zero.";
+    $("out").hidden = $("copy").hidden = true;
+  } else {
+    $("status").innerHTML = 'One more step: your application has not been sent yet. Copy it and email it to <a href="mailto:hello@971labs.com">hello@971labs.com</a>.';
+    $("out").value = `971Labs application\nName: ${data.name}\nEmail: ${data.email}\nRole: ${data.role}\nBuilding: ${data.building}`;
+  }
+});
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("out").value); $("copy").textContent = "Copied"; }
+  catch { $("out").select(); $("copy").textContent = "Press Cmd or Ctrl + C"; }
+});
+
+// Scroll parallax (skipped when the visitor asks for reduced motion)
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const hero = document.querySelector(".hero"), quote = document.querySelector(".quote");
+const root = document.documentElement.style;
+let pin = 0, start = 0, queued = false;
+function measure(){
+  pin = Math.min(0, innerHeight - hero.offsetHeight);
+  root.setProperty("--pin", pin + "px");
+  root.setProperty("--pin-quote", Math.min(0, innerHeight - quote.offsetHeight) + "px");
+  start = document.querySelector("nav").getBoundingClientRect().bottom + scrollY - pin;
+  paint();
+}
+function paint(){
+  queued = false;
+  if (calm.matches) return;
+  const y = Math.min(scrollY, hero.offsetHeight + start);
+  root.setProperty("--drop", y * 0.45 + "px");
+  root.setProperty("--lift", Math.max(0, y - start) * -0.15 + "px");
+  const box = quote.getBoundingClientRect();
+  root.setProperty("--drift", Math.min(60, Math.max(0, box.top) * 0.12) + "px");
+}
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, {passive:true});
+addEventListener("resize", measure);
+addEventListener("load", measure);
+document.fonts.ready.then(measure);
+measure();
+</script>
+</body>
+</html>
